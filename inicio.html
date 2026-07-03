@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Supermercados Irani</title>
+
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif
+}
+body{
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    min-height:100vh;
+    transition:background-image .8s ease;
+}
+
+.topo{
+    position:sticky;
+    top:0;
+    background:transparent;
+    z-index:10;
+    box-shadow:0 3px 10px rgba(0,0,0,.15)
+}
+
+.barra-superior{
+    height:38px;
+    background:rgba(22,9,9,.7);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    color:#fff;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:30px;
+    padding:0 30px;
+    font-weight:bold
+}
+
+.menu-superior{
+    height:90px;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 50px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.logo img{
+    height:70px;
+}
+
+.menu{
+    display:flex;
+    gap:35px;
+    align-items:center;
+}
+
+.menu a{
+    text-decoration:none;
+    color:#111;
+    font-size:18px;
+    font-weight:bold;
+    padding:12px 20px;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:#00A651;
+    color:#fff;
+}
+
+.menu a.ativo{
+    background:#00A651;
+    color:#fff;
+}
+
+.grade{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:28px
+}
+
+.app{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    cursor:pointer;
+
+    background:#ffffff;
+
+    border-radius:28px;
+
+    border:2px solid rgba(255,255,255,.5);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.25);
+
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1),
+               box-shadow .45s ease,
+               border-color .45s ease;
+
+    will-change:transform;
+}
+
+/* brilho que passa por cima ao passar o mouse */
+.app::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%);
+    transform:skewX(-20deg);
+    transition:left .65s ease;
+    pointer-events:none;
+    z-index:2;
+}
+
+.app:hover::before{
+    left:130%;
+}
+
+/* anel pulsante verde ao redor do card */
+.app::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    box-shadow:0 0 0 0 rgba(0,166,81,.55);
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+    z-index:1;
+}
+
+.app:hover::after{
+    opacity:1;
+    animation:pulso-anel 1.4s ease-out infinite;
+}
+
+@keyframes pulso-anel{
+    0%{
+        box-shadow:0 0 0 0 rgba(0,166,81,.55);
+    }
+    100%{
+        box-shadow:0 0 0 16px rgba(0,166,81,0);
+    }
+}
+
+@keyframes balanco{
+    0%,100%{ transform:rotate(0deg) scale(1.14); }
+    25%{ transform:rotate(-4deg) scale(1.14); }
+    75%{ transform:rotate(4deg) scale(1.14); }
+}
+
+.app img{
+
+    max-width:78%;
+    max-height:78%;
+    width:auto;
+    height:auto;
+    position:relative;
+    z-index:0;
+
+    object-fit:contain;
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1),
+               filter .35s ease
+
+}
+
+/* logos que já preenchem o quadrado com cor própria (sem sobra branca) */
+.app.cheia img{
+    width:100%;
+    height:100%;
+    max-width:100%;
+    max-height:100%;
+    object-fit:cover;
+}
+
+.app span{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    padding:8px 4px;
+    text-align:center;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(2px);
+    font-size:13px;
+    color:#fff;
+    font-weight:bold;
+    opacity:0;
+    transform:translateY(100%);
+    transition:opacity .35s ease, transform .35s ease;
+    z-index:3;
+}
+
+.app:hover{
+
+    transform:translateY(-12px) scale(1.1) rotate(-1deg);
+    border-color:#00A651;
+
+    box-shadow:
+        0 22px 40px rgba(0,166,81,.45);
+
+}
+
+.app:active{
+    transform:translateY(-4px) scale(1.02) rotate(0deg);
+    transition-duration:.12s;
+}
+
+.app:hover img{
+    animation:balanco .55s ease;
+    filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));
+
+}
+.app:hover span{
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+.grande{
+    width:185px;
+    height:185px;
+    justify-self:center
+}
+
+.grande img{
+
+    max-width:80%;
+    max-height:80%;
+
+}
+
+.pequeno{
+    width:130px;
+    height:130px;
+    justify-self:center
+
+}
+
+.pequeno img{
+    max-width:72%;
+    max-height:72%
+}
+
+h1, h2{
+
+    display: inline-block;
+
+    color: white;
+
+    font-size: 34px;
+
+    font-weight: bold;
+
+    padding: 10px 20px;
+
+    background: rgba(0,0,0,.45);
+
+    border-left: 6px solid #00A651;
+
+    border-radius: 8px;
+
+    margin: 25px 0;
+
+}
+
+body{
+
+    position:relative;
+
+}
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.35);
+
+    z-index:-1;
+
+}
+
+.frase-dia{
+
+    width:100%;
+
+    padding:15px;
+
+    background:rgba(0,166,81,.85);
+
+    color:white;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    backdrop-filter:blur(8px);
+
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+.versiculo-topo{
+
+    flex:1;
+
+    margin:0 40px;
+
+    text-align:center;
+
+    color:#1b1b1b;
+
+    font-size:17px;
+
+    font-style:italic;
+
+    font-weight:600;
+
+    line-height:1.4;
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+
+<header class="topo">
+
+    <div class="barra-superior">
+        <span>📞 (45) 99913-0365</span>
+        <span>✉ ti01@superirani.com.br</span>
+    </div>
+
+    <div class="menu-superior">
+
+    <div class="logo">
+        <a href="inicio.html">
+            <img src="imagens/LogoIrani.png" alt="Irani">
+        </a>
+    </div>
+
+    <div class="versiculo-topo" id="versiculo"></div>
+
+    <nav class="menu">
+        <a href="inicio.html" class="ativo">🏠 Início</a>
+        <a href="sobre.html">ℹ Sobre</a>
+    </nav>
+
+</div>
+
+    </div>
+
+    
+
+    <div class="linha"></div>
+
+    
+
+</header>
+
+    <div class="frase-dia" id="fraseDia"></div>
+
+
+<main>
+<h1>Favoritos</h1>
+<div class="grade">
+<a class="app grande cheia" href="https://web.whatsapp.com/" target="_blank">
+    <img src="imagens/massage.jpg">
+    <span>WhatsApp</span>
+
+</a>
+
+<a class="app grande cheia" href="https://webmail.emailexchangeonline.com/" target="_blank">
+    <img src="imagens/Outllok.png">
+    <span>Outlook</span>
+
+</a>
+
+<a class="app grande" href="https://platform.senior.com.br/" target="_blank">
+   <img src="imagens/sen.png">
+    <span>Senior</span>
+</a>
+<a class="app grande" href="https://servicos.spc.org.br/spc/controleacesso/autenticacao/entry.action" target="_blank">
+    <img src="imagens/SPC.png">
+    <span>SPC</span>
+</a>
+<a class="app grande" href="https://irani.zeeppay.com.br/app/login" target="_blank">
+    <img src="imagens/zeeppay.png">
+    <span>Zeeppay</span>
+</a>
+<a class="app grande" href="https://carat.softwareexpress.com.br/" target="_blank">
+    <img src="imagens/fiser.png">
+    <span>Fiserv</span>
+</a>
+<a class="app grande" href="https://clubi.querovantagens.com/home" target="_blank">
+    <img src="imagens/CadastroClubi.png">
+    <span>Clubi</span>
+</a>
+</div>
+<h2 style='margin-top:40px'>Demais aplicativos</h2>
+<div class='grade'>
+<a class="app pequeno" href="https://www.scpc.inf.br/cgi-bin/spcnweb?HTML_PROGRAMA=md000008.int&HTML_IMAGEM=/spcn/imagens/logosentrada/acp.jpg&HTML_CSS=/spcn/imagens/logosentrada/acp.css&HTML_ENTIDADE=80000" target="_blank">
+    <img src="imagens/Acp.png">
+    <span>ACP</span>
+</a>
+<a class="app pequeno" href="https://www.ticket.com.br/" target="_blank">
+    <img src="imagens/Ticket.png">
+    <span>Ticket</span>
+</a>
+<a class="app pequeno" href="http://www.fazenda.pr.gov.br/" target="_blank">
+    <img src="imagens/SecretariaFazenda.png">
+    <span>Secretaria Fazenda</span>
+</a>
+<a class="app pequeno" href="https://www.coopercard.com.br/Portal/Pagina/Saldo" target="_blank">
+    <img src="imagens/CooperCred.png">
+    <span>CooperCred</span>
+</a>
+<a class="app pequeno" href="http://www.ibge.gov.br/" target="_blank">
+    <img src="imagens/Ibge.png">
+    <span>IBGE</span>
+</a>
+<a class="app pequeno" href="https://sistema.grupocentralcobrancas.com.br/" target="_blank">
+    <img src="imagens/GrupoCentral.png">
+    <span>Grupo Central</span>
+</a>
+<a class="app pequeno cheia" href="https://www.meualelo.com.br/" target="_blank">
+    <img src="imagens/Alelo.png">
+    <span>Alelo</span>
+</a>
+<a class="app pequeno" href="http://www.sintegra.gov.br/" target="_blank">
+    <img src="imagens/Sintegra.png">
+    <span>Sintegra</span>
+</a>
+<a class="app pequeno" href="https://www.gov.br/receitafederal/pt-br" target="_blank">
+    <img src="imagens/ReceitaFederal.png">
+    <span>Receita Federal</span>
+</a>
+<a class="app pequeno" href="https://www.portalcard.com.br/adm/DOTNET/Entrada_Principal.aspx" target="_blank">
+    <img src="imagens/Cresol.png">
+    <span>Cresol</span>
+</a>
+<a class="app pequeno cheia" href="https://portalfornecedor.grupomarista.org.br" target="_blank">
+    <img src="imagens/Marista.png">
+    <span>Marista</span>
+</a>
+<a class="app pequeno" href="https://central.bonuscred.com.br/" target="_blank">
+    <img src="imagens/BonusCred.png">
+    <span>BonusCred</span>
+</a>
+<a class="app pequeno cheia" href="https://mf-login.mercafacil.com/#/" target="_blank">
+    <img src="imagens/mercafacil.png">
+    <span>Mercafácil</span>
+</a>
+<a class="app pequeno cheia" href="http://www.buscacep.correios.com.br/" target="_blank">
+    <img src="imagens/Correios.png">
+    <span>Correios</span>
+</a>
+</div>
+</main>
+
+<script>
+
+const fundos = [
+    "fundos/fundo1.jpg",
+    "fundos/fundo2.jpg",
+
+];
+
+let indice = 0;
+
+// Define o primeiro fundo
+document.body.style.backgroundImage = `url('${fundos[indice]}')`;
+
+// Troca a cada 30 segundos (30000 ms)
+setInterval(() => {
+
+    indice++;
+
+    if(indice >= fundos.length){
+        indice = 0;
+    }
+
+    document.body.style.backgroundImage = `url('${fundos[indice]}')`;
+
+}, 30000);
+
+</script>
+
+
+
+<script>
+
+const dias = [
+    "domingo",
+    "segunda-feira",
+    "terça-feira",
+    "quarta-feira",
+    "quinta-feira",
+    "sexta-feira",
+    "sábado"
+];
+
+const hoje = new Date();
+
+const diaSemana = dias[hoje.getDay()];
+
+let saudacao;
+
+const hora = hoje.getHours();
+
+if(hora < 12){
+    saudacao = "☀️ Bom dia";
+}else if(hora < 18){
+    saudacao = "🌤 Boa tarde";
+}else{
+    saudacao = "🌙 Boa noite";
+}
+
+document.getElementById("fraseDia").innerHTML =
+`${saudacao}! Hoje é <b>${diaSemana}</b>. Tenha um excelente trabalho!`;
+
+const versiculos = [
+
+"📖 O Senhor é o meu pastor; nada me faltará. (Salmos 23:1)",
+
+"📖 Confia no Senhor de todo o teu coração. (Provérbios 3:5)",
+
+"📖 Entrega o teu caminho ao Senhor; confia nele. (Salmos 37:5)",
+
+"📖 Tudo posso naquele que me fortalece. (Filipenses 4:13)",
+
+"📖 A alegria do Senhor é a nossa força. (Neemias 8:10)",
+
+"📖 Não temas, porque eu sou contigo. (Isaías 41:10)",
+
+"📖 Seja forte e corajoso. (Josué 1:9)",
+
+"📖 O Senhor é bom; é fortaleza no dia da angústia. (Naum 1:7)",
+
+"📖 Buscai primeiro o Reino de Deus. (Mateus 6:33)",
+
+"📖 Em tudo dai graças. (1 Tessalonicenses 5:18)",
+
+"📖 O amor jamais acaba. (1 Coríntios 13:8)",
+
+"📖 Deus é o nosso refúgio e fortaleza. (Salmos 46:1)",
+
+"📖 O Senhor firma os passos de quem nele confia. (Salmos 37:23)",
+
+"📖 Lançando sobre Ele toda a vossa ansiedade. (1 Pedro 5:7)",
+
+"📖 A resposta branda desvia o furor. (Provérbios 15:1)",
+
+"📖 Bem-aventurados os pacificadores. (Mateus 5:9)",
+
+"📖 O choro pode durar uma noite, mas a alegria vem pela manhã. (Salmos 30:5)",
+
+"📖 O Senhor lutará por vocês. (Êxodo 14:14)",
+
+"📖 Perto está o Senhor de todos os que o invocam. (Salmos 145:18)",
+
+"📖 A minha graça te basta. (2 Coríntios 12:9)",
+
+"📖 O Senhor é a minha luz e a minha salvação. (Salmos 27:1)",
+
+"📖 Alegrai-vos sempre no Senhor. (Filipenses 4:4)",
+
+"📖 O temor do Senhor é o princípio da sabedoria. (Provérbios 9:10)",
+
+"📖 Aquele que começou boa obra em vós há de completá-la. (Filipenses 1:6)",
+
+"📖 Bem-aventurados os misericordiosos. (Mateus 5:7)",
+
+"📖 A palavra do Senhor permanece para sempre. (1 Pedro 1:25)",
+
+"📖 O Senhor sustenta todos os que caem. (Salmos 145:14)",
+
+"📖 O coração alegre é bom remédio. (Provérbios 17:22)",
+
+"📖 Os que esperam no Senhor renovarão as suas forças. (Isaías 40:31)",
+
+"📖 Deus é amor. (1 João 4:8)",
+
+"📖 A paz de Deus guardará o vosso coração. (Filipenses 4:7)",
+
+"📖 Bem-aventurados os humildes de espírito. (Mateus 5:3)",
+
+"📖 O Senhor é compassivo e misericordioso. (Salmos 103:8)",
+
+"📖 O Senhor é a minha força e o meu cântico. (Êxodo 15:2)",
+
+"📖 O justo viverá pela fé. (Romanos 1:17)",
+
+"📖 Em paz me deito e logo adormeço. (Salmos 4:8)",
+
+"📖 Bem-aventurados os limpos de coração. (Mateus 5:8)",
+
+"📖 Quem anda com os sábios será sábio. (Provérbios 13:20)",
+
+"📖 Regozijai-vos na esperança. (Romanos 12:12)",
+
+"📖 O Senhor é fiel em todas as suas promessas. (Salmos 145:13)"
+
+]
+// Descobre qual é o dia do ano
+const hoj = new Date();
+
+const inicioAno = new Date(hoje.getFullYear(), 0, 0);
+
+const diferenca = hoje - inicioAno;
+
+const umDia = 1000 * 60 * 60 * 24;
+
+const diaDoAno = Math.floor(diferenca / umDia);
+
+// Escolhe o versículo
+const indic = diaDoAno % versiculos.length;
+
+// Exibe
+document.getElementById("versiculo").innerHTML = versiculos[indice];
+
+</script>
+</body>
+</html>
